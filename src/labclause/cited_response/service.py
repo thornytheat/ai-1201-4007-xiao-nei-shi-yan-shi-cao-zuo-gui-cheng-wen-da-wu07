@@ -4,19 +4,26 @@ from .contracts import Instruction
 from .outcome import checks_for, issue, ops_check
 
 
-def finalize(query, ordering, source, frame, explanations, denials):
+def finalize_decision(query, decision, source, frame, explanations, denials, cause='', ordering_evidence=None):
     if source.manual_release != frame.manual_release:
         raise InputError('handoff state selected a different release')
-    decision = issue(query,ordering)
     if type(decision) is not Instruction:
         raise InputError('issue a structured handoff')
     point = frame.manual_release
     operational = {'status':decision.status,'items':decision.items,'checks':decision.checks,'details':decision.details}
     audit_source = {'cursor':point.cursor,'generation':point.generation,'edition_digest':point.digest,
-                    'notes':query.reference_notes, 'exclusions':denials,'retrieval':explanations,'ordering':ordering.answer_evidence}
-    operational.update(audit_source,reason=ordering.cause,source_quarantine_count=len(source.revision_warnings))
+                    'notes':query.reference_notes, 'exclusions':denials,'retrieval':explanations,
+                    'ordering':ordering_evidence}
+    reason = cause or (decision.checks[0] if decision.checks else '')
+    operational.update(audit_source, reason=reason, source_quarantine_count=len(source.revision_warnings))
     operational.update(operational_checks=checks_for(decision),shift_readiness=ops_check(query.question_scope,decision.items))
     return operational,decision.anchor
+
+
+def finalize(query, ordering, source, frame, explanations, denials):
+    decision = issue(query,ordering)
+    return finalize_decision(query, decision, source, frame, explanations, denials,
+                             cause=ordering.cause, ordering_evidence=ordering.answer_evidence)
 
 
 def receipt_identity(raw, query, manual_release):

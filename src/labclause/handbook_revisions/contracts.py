@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from ..domain import InputError, ManualSection, integer, object_value, rows, wording
 
 
@@ -8,6 +8,7 @@ class Mutation:
     action: str
     recorded: int
     raw: dict
+    event: dict = field(default_factory=dict)
 
     @classmethod
     def decode(cls, entry):
@@ -23,7 +24,7 @@ class Mutation:
                 raise InputError('event id does not match record id')
             body = body | {'id':key,'updated':when}
             body = validated_record(body)
-        return cls(key, kind, when, body)
+        return cls(key, kind, when, body, item)
 
 
 def catalogue(raw):

@@ -24,6 +24,14 @@ class ProcedureHistory:
                     PRIMARY KEY(token,viewer));
                 CREATE TABLE IF NOT EXISTS topics(viewer TEXT, dialog TEXT, revision INTEGER, permissions TEXT,
                     message INTEGER, subject TEXT, PRIMARY KEY(viewer,dialog));
+                CREATE TABLE IF NOT EXISTS batch_receipts(
+                    idem_key TEXT PRIMARY KEY,
+                    request_fingerprint TEXT NOT NULL,
+                    cursor INTEGER NOT NULL,
+                    receipt TEXT NOT NULL,
+                    envelope TEXT NOT NULL DEFAULT '{}',
+                    created_at INTEGER NOT NULL
+                );
                 CREATE INDEX IF NOT EXISTS time_order ON notices(opened,revision);
             ''')
 
@@ -116,6 +124,25 @@ class ProcedureHistory:
         with self.connect() as db:
             lookup = db.execute('SELECT revision,opened,view_id,notice FROM notices ORDER BY revision DESC LIMIT 50')
             return [dict(cursor=n,at=moment,generation=version,operation=reason) for n,moment,version,reason in lookup]
+
+    def get_batch_receipt(self, idem_key):
+        with self.connect() as db:
+            row = db.execute('''SELECT idem_key,request_fingerprint,cursor,receipt,envelope,created_at
+                                FROM batch_receipts WHERE idem_key=?''',(idem_key,)).fetchone()
+        if row is None:
+            return None
+        key, request_fp, cursor, receipt, envelope, created_at = row
+        return {'idempotency_key': key, 'request_fingerprint': request_fp, 'cursor': cursor,
+                'receipt': json.loads(receipt), 'envelope': json.loads(envelope), 'created_at': created_at}
+
+    def save_batch_receipt(self, idem_key, request_fingerprint, cursor, receipt, envelope, created_at):
+        with self.session(write=True) as db:
+            db.execute('''INSERT INTO batch_receipts
+                          (idem_key,request_fingerprint,cursor,receipt,envelope,created_at)
+                          VALUES (?,?,?,?,?,?)
+                          ON CONFLICT(idem_key) DO NOTHING''',
+                       (idem_key, request_fingerprint, cursor, canonical(receipt),
+                        canonical(envelope), created_at))
 
     def contextual_hint(self, actor, session, turn, cursor, visibility):
         with self.connect() as db:

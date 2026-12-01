@@ -59,7 +59,9 @@ class Router:
             ('GET','/healthz'):Route(lambda payload,actor:desk.store.status() | {'service':'labclause'}, 'anonymous'),
             ('GET','/routes'):Route(self.manifest,'anonymous'),
             ('GET','/versions'):Route(lambda payload,actor:{'versions':desk.store.timeline()}),
-            ('POST','/publications'):Route(lambda payload,actor:desk.publish(payload), status=201),
+            ('POST','/publications'):Route(lambda payload,actor:desk.publication_reply(payload), status=201),
+            ('POST','/publications/batch'):Route(lambda payload,actor:desk.publication_reply(payload), status=201),
+            ('POST','/handover'):Route(lambda payload,actor:desk.handover(payload,actor)),
             ('POST','/rollback'):Route(lambda payload,actor:desk.rollback(payload)),
             ('POST',ENDPOINT):Route(desk.decide,'reader'),
             ('POST',ENDPOINT+'/batch'):Route(desk.batch,'reader'),
@@ -87,7 +89,18 @@ class Router:
             return 403,{'error':'operator credentials required'}
         try:
             payload = http.payload() if http.command=='POST' else None
-            return route.status,route.callback(payload,who)
+            if http.command == 'POST' and path in ('/publications', '/publications/batch') and isinstance(payload, dict):
+                header_key = (http.headers.get('Idempotency-Key')
+                              or http.headers.get('X-Idempotency-Key')
+                              or http.headers.get('X-Request-Id'))
+                if header_key and not any(payload.get(field) for field in
+                                          ('idempotency_key', 'idem_key', 'dedup_key', 'batch_id')):
+                    payload = {**payload, 'idempotency_key': header_key.strip()}
+            result = route.callback(payload,who)
+            if (isinstance(result, tuple) and len(result) == 2
+                    and isinstance(result[0], int) and isinstance(result[1], dict)):
+                return result
+            return route.status,result
         except RevisionConflict as exc:
             return 409,{'error':str(exc)}
         except (ValueError,UnicodeError) as exc:

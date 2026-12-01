@@ -1,0 +1,302 @@
+{
+  "actor": "bench-desk",
+  "roles": ["lab-coordinator"],
+  "clock": 18000,
+  "effective": 0,
+  "request": {
+    "text": "microscope reservation intake procedure",
+    "context": {"purpose": "reservations", "language": "en"},
+    "limit": 4,
+    "at": 18000
+  },
+  "initial": {
+    "records": [
+      {
+        "id": "apmt-booking",
+        "label": "Microscope reservation booking rules",
+        "group": "booking",
+        "text": "Microscope reservation requires the paper booking sheet signed by the receiving technician. Submit the sheet at the booking desk before the session.",
+        "tags": [],
+        "roles": ["lab-coordinator"],
+        "begin": 0,
+        "until": 100000,
+        "updated": 1000,
+        "meta": {
+          "section": "BK-3.2",
+          "book": "HB-BOOK",
+          "book_label": "校内实验室预约管理规程",
+          "procedure": "microscope-reservation",
+          "authority": "booking-manager",
+          "permitted_use": ["reservations"],
+          "signoff": "signed",
+          "signed_at": 900,
+          "requirements": [
+            {"dimension": "intake_medium", "value": "paper"},
+            {"dimension": "authorization", "value": "technician-paper-signoff"}
+          ]
+        }
+      },
+      {
+        "id": "apmt-imaging",
+        "label": "Microscope safety intake",
+        "group": "imaging",
+        "text": "Microscope reservation requires the paper booking sheet signed by the receiving technician and a basic safety training record. Return the key before closing.",
+        "tags": [],
+        "roles": ["lab-coordinator"],
+        "begin": 0,
+        "until": 100000,
+        "updated": 1000,
+        "meta": {
+          "section": "IM-4",
+          "book": "HB-IMAGING",
+          "book_label": "显微镜安全操作规程",
+          "procedure": "microscope-reservation",
+          "authority": "safety-officer",
+          "permitted_use": ["reservations"],
+          "signoff": "signed",
+          "signed_at": 900,
+          "requirements": [
+            {"dimension": "intake_medium", "value": "paper"},
+            {"dimension": "training", "value": "basic"}
+          ]
+        }
+      },
+      {
+        "id": "apmt-deposit",
+        "label": "Microscope key deposit",
+        "group": "booking",
+        "text": "Microscope reservation requires a stamped paper key deposit receipt at the desk before issuing the key.",
+        "tags": [],
+        "roles": ["lab-coordinator"],
+        "begin": 0,
+        "until": 100000,
+        "updated": 1000,
+        "meta": {
+          "section": "BK-5.1",
+          "book": "HB-BOOK",
+          "book_label": "校内实验室预约管理规程",
+          "procedure": "microscope-reservation",
+          "authority": "booking-manager",
+          "permitted_use": ["reservations"],
+          "signoff": "signed",
+          "signed_at": 900,
+          "requirements": [
+            {"dimension": "deposit", "value": "paper-receipt"}
+          ]
+        }
+      },
+      {
+        "id": "apmt-studio",
+        "label": "Studio closing receipts",
+        "group": "studio",
+        "text": "Studio closing receipts stay with the duty assistant and are filed each shift.",
+        "tags": [],
+        "roles": ["lab-coordinator"],
+        "begin": 0,
+        "until": 100000,
+        "updated": 1000,
+        "meta": {
+          "section": "ST-7",
+          "book": "HB-STUDIO",
+          "book_label": "演播室管理规程",
+          "procedure": "studio-closing-handover",
+          "authority": "studio-manager",
+          "permitted_use": ["reservations"],
+          "signoff": "signed",
+          "signed_at": 900
+        }
+      }
+    ],
+    "rules": [],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {}
+  },
+  "batch": {
+    "idempotency_key": "appt-rev-batch-20261201-shift",
+    "batch_id": "appt-rev-batch-20261201-shift",
+    "title": "2026-12-01 交班预约手续修订批",
+    "expected_cursor": 1,
+    "effective": 14000,
+    "handover_at": 18000,
+    "batch": {
+      "id": "appt-rev-batch-20261201-shift",
+      "title": "2026-12-01 交班预约手续修订批"
+    },
+    "patch": {
+      "changes": [
+        {
+          "action": "upsert",
+          "id": "apmt-booking",
+          "at": 14000,
+          "book": "HB-BOOK",
+          "procedure": "microscope-reservation",
+          "approval": "signed",
+          "signed_at": 13800,
+          "record": {
+            "id": "apmt-booking",
+            "label": "Microscope reservation booking rules",
+            "group": "booking",
+            "text": "Microscope reservation requires the coordinator's electronic signature on the online booking sheet. The online record is the only accepted intake proof.",
+            "tags": [],
+            "roles": ["lab-coordinator"],
+            "begin": 14000,
+            "until": 100000,
+            "updated": 14000,
+            "meta": {
+              "section": "BK-3.2",
+              "book": "HB-BOOK",
+              "book_label": "校内实验室预约管理规程",
+              "procedure": "microscope-reservation",
+              "authority": "booking-manager",
+              "permitted_use": ["reservations"],
+              "signoff": "signed",
+              "signed_at": 13800,
+              "approved_by": "booking-manager",
+              "requirements": [
+                {"dimension": "intake_medium", "value": "online"},
+                {"dimension": "authorization", "value": "coordinator-electronic-signoff"}
+              ]
+            }
+          }
+        },
+        {
+          "action": "upsert",
+          "id": "apmt-imaging",
+          "at": 14000,
+          "book": "HB-IMAGING",
+          "procedure": "microscope-reservation",
+          "approval": "pending",
+          "record": {
+            "id": "apmt-imaging",
+            "label": "Microscope safety intake (2026 draft)",
+            "group": "imaging",
+            "text": "Microscope reservation requires an advanced microscope certification and the new 2026 safety briefing completed online before intake.",
+            "tags": [],
+            "roles": ["lab-coordinator"],
+            "begin": 14000,
+            "until": 100000,
+            "updated": 14000,
+            "meta": {
+              "section": "IM-4",
+              "book": "HB-IMAGING",
+              "book_label": "显微镜安全操作规程",
+              "procedure": "microscope-reservation",
+              "authority": "safety-officer",
+              "permitted_use": ["reservations"],
+              "signoff": "pending",
+              "signoff_state": "new-draft",
+              "requirements": [
+                {"dimension": "intake_medium", "value": "online"},
+                {"dimension": "training", "value": "advanced-2026-briefing"}
+              ]
+            }
+          }
+        },
+        {
+          "action": "withdraw",
+          "id": "apmt-deposit",
+          "at": 14000,
+          "book": "HB-BOOK",
+          "procedure": "microscope-reservation",
+          "approval": "approved",
+          "approved_at": 13900,
+          "effective_at": 17000,
+          "reason": "key deposit requirement abolished"
+        },
+        {
+          "action": "upsert",
+          "id": "apmt-studio",
+          "at": 14000,
+          "book": "HB-STUDIO",
+          "procedure": "studio-closing-handover",
+          "approval": "signed",
+          "signed_at": 13700,
+          "record": {
+            "id": "apmt-studio",
+            "label": "Studio closing receipts",
+            "group": "studio",
+            "text": "Studio closing receipts stay with the duty assistant and must be signed at the shift handover.",
+            "tags": [],
+            "roles": ["lab-coordinator"],
+            "begin": 14000,
+            "until": 100000,
+            "updated": 14000,
+            "meta": {
+              "section": "ST-7",
+              "book": "HB-STUDIO",
+              "book_label": "演播室管理规程",
+              "procedure": "studio-closing-handover",
+              "authority": "studio-manager",
+              "permitted_use": ["reservations"],
+              "signoff": "signed",
+              "signed_at": 13700
+            }
+          }
+        }
+      ]
+    }
+  },
+  "handover": {
+    "at": 18000,
+    "queries": [
+      {
+        "text": "microscope reservation intake procedure",
+        "context": {"purpose": "reservations", "language": "en"},
+        "limit": 4,
+        "at": 18000
+      },
+      {
+        "text": "studio closing receipts shift handover",
+        "context": {"purpose": "reservations", "language": "en"},
+        "limit": 3,
+        "at": 18000
+      },
+      {
+        "text": "microscope key deposit receipt",
+        "context": {"purpose": "reservations", "language": "en"},
+        "limit": 3,
+        "at": 18000
+      }
+    ]
+  },
+  "boundary_queries": {
+    "before_revocation": {
+      "text": "microscope key deposit receipt",
+      "context": {"purpose": "reservations", "language": "en"},
+      "limit": 3,
+      "at": 16999
+    },
+    "revocation_boundary": {
+      "text": "microscope key deposit receipt",
+      "context": {"purpose": "reservations", "language": "en"},
+      "limit": 3,
+      "at": 17000
+    },
+    "before_batch_visible": {
+      "text": "microscope reservation intake procedure",
+      "context": {"purpose": "reservations", "language": "en"},
+      "limit": 4,
+      "at": 13000
+    }
+  },
+  "expected": {
+    "batch_cursor": 2,
+    "verdicts": {
+      "apmt-booking": "effective-on-time",
+      "apmt-imaging": "held-unsigned-draft",
+      "apmt-deposit": "revoked-at-expiry",
+      "apmt-studio": "effective-on-time"
+    },
+    "conflict_reason": "conflicting-current-requirements",
+    "conflict_dimension": "intake_medium",
+    "conflict_parties": ["apmt-booking", "apmt-imaging"],
+    "main_query_status": "manual-review",
+    "studio_query_status": "answer-with-current-procedure",
+    "studio_cited_updated": 14000,
+    "deposit_cited_at_handover": false,
+    "retry_cursor": 2,
+    "retry_receipt_identical": true
+  }
+}
