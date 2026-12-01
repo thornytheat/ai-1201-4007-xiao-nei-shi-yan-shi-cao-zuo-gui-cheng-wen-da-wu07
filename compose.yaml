@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    command: ["--sample", "sample_data/lab_handbooks.json", "--db", "/var/lib/decisions/desk.sqlite"]
+    ports:
+      - "127.0.0.1:${APP_PORT:-18216}:8000"
+    environment:
+      OPERATOR_KEY: "${OPERATOR_KEY:-}"
+      READER_KEYS: "${READER_KEYS:-}"
+    volumes:
+      - decisions:/var/lib/decisions
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"]
+      interval: 1s
+      timeout: 3s
+      retries: 12
+volumes:
+  decisions:

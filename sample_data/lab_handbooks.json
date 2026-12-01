@@ -1,0 +1,170 @@
+{
+  "actor": "bench-desk",
+  "roles": [
+    "lab-coordinator"
+  ],
+  "clock": 12000,
+  "effective": 9600,
+  "request": {
+    "text": "microscope intake",
+    "context": {
+      "purpose": "reservations",
+      "language": "en"
+    },
+    "limit": 4
+  },
+  "initial": {
+    "records": [
+      {
+        "id": "scope-14",
+        "label": "Microscope intake",
+        "group": "imaging",
+        "text": "Microscope intake requires a signed booking sheet. Return the key before closing.",
+        "tags": [],
+        "roles": [
+          "lab-coordinator"
+        ],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "section": "IM-4",
+          "authority": "booking-manager",
+          "permitted_use": [
+            "reservations"
+          ]
+        }
+      },
+      {
+        "id": "scope-32",
+        "label": "Microscope intake badge adjustment",
+        "group": "restricted",
+        "text": "Microscope intake staff badge adjustments require an administrator signature.",
+        "tags": [],
+        "roles": [
+          "facilities-admin"
+        ],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "section": "F-11"
+        }
+      },
+      {
+        "id": "scope-19",
+        "label": "Microscope courier receiving",
+        "group": "shipping",
+        "text": "Microscope courier deliveries must be counted at the receiving desk.",
+        "tags": [],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "section": "SH-2",
+          "all_roles": [
+            "courier"
+          ]
+        }
+      },
+      {
+        "id": "scope-65",
+        "label": "Studio bookings",
+        "group": "studio",
+        "text": "Studio closing receipts stay with the duty assistant.",
+        "tags": [],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "section": "ST-7"
+        }
+      },
+      {
+        "id": "scheduled-replacement",
+        "label": "Microscope intake",
+        "group": "imaging",
+        "text": "Microscope intake requires a signed booking sheet. Return the key before closing.",
+        "tags": [],
+        "roles": [
+          "lab-coordinator"
+        ],
+        "begin": 12060,
+        "until": 21600,
+        "updated": 12060,
+        "meta": {
+          "section": "IM-4",
+          "authority": "booking-manager",
+          "permitted_use": [
+            "reservations"
+          ]
+        }
+      },
+      {
+        "id": "invalid-record",
+        "label": "",
+        "group": "imaging",
+        "text": "Microscope intake requires a signed booking sheet. Return the key before closing.",
+        "tags": [],
+        "roles": [
+          "lab-coordinator"
+        ],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "section": "IM-4",
+          "authority": "booking-manager",
+          "permitted_use": [
+            "reservations"
+          ]
+        }
+      }
+    ],
+    "rules": [],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {}
+  },
+  "incident": {
+    "effective": 11000,
+    "expected_cursor": 1,
+    "patch": {
+      "changes": [
+        {
+          "action": "upsert",
+          "id": "scope-14",
+          "at": 10900,
+          "record": {
+            "id": "scope-14",
+            "label": "Microscope intake",
+            "group": "imaging",
+            "text": "Microscope intake requires a signed booking sheet. Return the key before closing.",
+            "tags": [],
+            "roles": [
+              "facilities-admin"
+            ],
+            "begin": 10800,
+            "until": 21600,
+            "updated": 9950,
+            "meta": {
+              "section": "IM-4",
+              "authority": "booking-manager",
+              "permitted_use": [
+                "reservations"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "normal": "answer-with-current-procedure",
+    "degraded": "manual-review",
+    "first": "scope-14"
+  }
+}
